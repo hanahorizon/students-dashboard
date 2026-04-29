@@ -46,7 +46,7 @@ const onSubmit = (data) => {
 
           {errors.contact && <p>{errors.contact.message}</p>}
 
-          <button type="submit" className="border-2 border-white px-4 py-2 mt-4">Submit</button>
+          <button type="submit" className="border-2 border-[#E4D4C7] px-6 py-2 text-sm text-[#E4D4C7] rounded-xl transition ease-in-out hover:rounded-4xl font-semibold hover:bg-[#E4D4C7] hover:text-[#191a1b]">Submit</button>
         </form>
         </>
     )

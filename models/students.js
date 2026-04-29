@@ -1,42 +1,39 @@
-import mongoose, {schema } from "mongoose";
+import mongoose from "mongoose";
 
-const StudentSchema = new mongoose.schema({
-    studentName:{
-        type: string,
-        required: true,
-        trim: true
-    },
+const StudentSchema = new mongoose.Schema(
+{
+  studentName: {
+    type: String,
+    required: [true, "Student name is required"],
+    trim: true
+  },
 
+  id: {
+    type: Number,
+    required: [true, "Student ID is required"],
+    unique: true
+  },
 
-    studentId:{
-        type:"string",
-        required: true,
-        trim: true
-    },
+  course: {
+    type: String,
+    required: [true, "Course is required"],
+    trim: true
+  },
 
-    course:{
-        type:"string",
-        required: true,
-        trim: true
-    },
+  fees: {
+    type: Number,
+    required: [true, "Fees are required"]
+  },
 
-    fees:{
-        type:"string",
-        required: true,
-        trim: true
-    },
-
-    contact:{
-        type:"string",
-        required: true,
-        trim: true
-    },
+  contact: {
+    type: String,
+    required: [true, "Contact is required"]
+  }
 },
-
-    {
-        timestamps: true,
-    }
-
+{
+ timestamps: true
+}
 );
 
-export default mongoose.models.StudentSchema || mongoose.models("Student", StudentSchema);
+export default mongoose.models.Student ||
+mongoose.model("Student", StudentSchema);

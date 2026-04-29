@@ -1,29 +1,24 @@
 import ConnectDB from "@/lib/db";
-import student from "@/models/student";
+import Students from "@/models/Students";
+import { NextResponse } from "next/server"
 
 export async function POST(req) {
-  try {
-    await ConnectDB();
+ try{
+   const body = await req.json();
 
-    const body = await req.json();
+   await ConnectDB();
 
-    const student = await Student.create(body);
+   const student = await Students.create(body);
 
-    return Response.json(
-      {
-        success: true,
-        data: student,
-      },
-      { status: 201 }
-    );
+   return NextResponse.json(
+     student,
+     { status:201 }
+   );
 
-  } catch (error) {
-    return Response.json(
-      {
-        success: false,
-        message: error.message,
-      },
-      { status: 500 }
-    );
-  }
+ } catch(error){
+   return NextResponse.json(
+    {error:error.message},
+    {status:500}
+   );
+ }
 }
